@@ -1,0 +1,17 @@
+package com.base.spring_security.util;
+
+public enum RolePermission {
+    READ_ALL_PRODUCTS,
+    READ_ONE_PRODUCT,
+    CREATE_PRODUCT,
+    UPDATE_PRODUCT,
+    DISABLED_PRODUCT,
+
+    READ_ALL_CATEGORIES,
+    READ_ONE_CATEGORY,
+    CREATE_CATEGORY,
+    UPDATE_CATEGORY,
+    DISABLED_CATEGORY,
+
+    READ_MY_PROFILE;
+}

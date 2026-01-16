@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -22,6 +23,7 @@ public class ProductController {
 
     private final ProductService productService;
 
+    @PreAuthorize("hasAnyRole('ADMINISTRATOR','ASSISTANT_ADMINISTRATOR'")
     @GetMapping
     public ResponseEntity<@NonNull Page<Product>>findAll(Pageable pageable){
         // numero pagina, size por cada pagina
@@ -53,6 +55,8 @@ public class ProductController {
 
     }
 
+
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     @PutMapping("/{productId}/disabled")
     public ResponseEntity<Product> disableOneProduct(@PathVariable Long productId){
         Product product = productService.disabledOneById(productId);

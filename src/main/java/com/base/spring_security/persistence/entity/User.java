@@ -7,8 +7,10 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 @Entity
 @Table(name = "\"users\"")
@@ -39,9 +41,11 @@ public class User implements UserDetails {
         if (role == null || role.getRolePermissionList() == null) {
             return Collections.emptyList(); // Lista vacía si no hay rol/permiso
         }
-        return role.getRolePermissionList().stream()
+        List<SimpleGrantedAuthority> authorityList = new ArrayList<>(role.getRolePermissionList().stream()
                 .map(each -> new SimpleGrantedAuthority(each.name()))
-                .toList();
+                .toList());
+        authorityList.add(new SimpleGrantedAuthority("ROLE_"+this.role.name()));
+        return authorityList;
     }
 
     /* Devuelve el nombre de usuario que se usará para login */

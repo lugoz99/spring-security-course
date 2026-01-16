@@ -10,7 +10,7 @@ public class SpringSecurityBaseApplication {
 		SpringApplication.run(SpringSecurityBaseApplication.class, args);
 
 	}
-    // clave123 lmarquez | 456
+    // clave123 lmarquez | fperez 456 |mhernandez 789
 //    @Bean
 //    public  CommandLineRunner generatePassword(PasswordEncoder passwordEncoder){
 //        return  args -> {

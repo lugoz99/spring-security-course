@@ -2,7 +2,6 @@ package com.base.spring_security.util;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Arrays;
 import java.util.List;
@@ -11,7 +10,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 public enum Rol {
-    ROLE_ADMINISTRATOR(Arrays.asList(
+    ADMINISTRATOR(Arrays.asList(
             RolePermission.READ_ALL_PRODUCTS,
             RolePermission.READ_ONE_PRODUCT,
             RolePermission.CREATE_PRODUCT,
@@ -25,7 +24,7 @@ public enum Rol {
             RolePermission.READ_MY_PROFILE
 
     )),
-    ROLE_ASSISTANT_ADMINISTRATOR(Arrays.asList(
+    ASSISTANT_ADMINISTRATOR(Arrays.asList(
             RolePermission.READ_ALL_PRODUCTS,
             RolePermission.READ_ONE_PRODUCT,
             RolePermission.UPDATE_CATEGORY,
@@ -34,7 +33,7 @@ public enum Rol {
             RolePermission.UPDATE_CATEGORY,
             RolePermission.READ_MY_PROFILE
     )),
-    ROLE_CUSTOMER(List.of(
+    CUSTOMER(List.of(
             RolePermission.READ_MY_PROFILE
     ));
 

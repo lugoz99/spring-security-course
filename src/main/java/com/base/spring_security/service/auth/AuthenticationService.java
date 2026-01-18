@@ -6,16 +6,13 @@ import com.base.spring_security.dto.AuthenticationResponse;
 import com.base.spring_security.dto.RegisterUser;
 import com.base.spring_security.dto.SaveUser;
 import com.base.spring_security.exception.ObjectNotFoundException;
-import com.base.spring_security.persistence.entity.User;
+import com.base.spring_security.persistence.entity.security.User;
 import com.base.spring_security.service.UserService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -42,7 +39,7 @@ public class AuthenticationService {
                 user.getId(),
                 user.getName(),
                 user.getUsername(),
-                user.getRole().name(),
+                user.getRole().getName(),
                 jwt
                 );
     }
@@ -50,7 +47,7 @@ public class AuthenticationService {
     public Map<String,Object> generateExtraClaims(User user){
         HashMap<String,Object> extraClaims = new HashMap<>();
         extraClaims.put("name",user.getName());
-        extraClaims.put("role",user.getRole().name());
+        extraClaims.put("role",user.getRole().getName());
         extraClaims.put("authorities",user.getAuthorities());
         return extraClaims;
     }
@@ -61,7 +58,7 @@ public class AuthenticationService {
     /// @return AuthenticationResponse conteniendo el JWT generado
     public AuthenticationResponse login(AuthenticationRequest request) {
 
-        // Delega la autenticación a Spring Security, que valida:
+        // Delega la autenticación a Spring Security, que válida:
         // - Usuario existe en la base de datos
         // - Contraseña coincide (BCrypt)
         // - Estado de la cuenta (enabled, accountNonLocked, accountNonExpired)

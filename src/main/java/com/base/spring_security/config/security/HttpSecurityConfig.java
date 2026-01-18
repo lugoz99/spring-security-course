@@ -4,13 +4,14 @@ package com.base.spring_security.config.security;
 import com.base.spring_security.config.handler.CustomAuthenticationHandler;
 import com.base.spring_security.config.handler.CustomerAccessDeniedHandler;
 import com.base.spring_security.config.security.filter.JwtAuthenticationFilter;
-import com.base.spring_security.util.Rol;
-import com.base.spring_security.util.RolePermission;
+import com.base.spring_security.util.RolEnum;
+import com.base.spring_security.util.RolePermissionEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -18,6 +19,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
@@ -35,15 +37,20 @@ public class HttpSecurityConfig{
 
     @Autowired
     CustomerAccessDeniedHandler customerAccessDeniedHandler;
+
+    @Autowired
+    private AuthorizationManager<RequestAuthorizationContext> authorizationManager;
     @Bean
     public SecurityFilterChain resourceServerFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(
-                        // sin estado
+                        // Configura manejo de sesiones como STATELESS (sin sesiones HTTP)
                         session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(daoProvider)
                 .addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class)
-                .authorizeHttpRequests(HttpSecurityConfig::requestPermissionMatchers)
+                .authorizeHttpRequests(authConfig->{
+                    authConfig.anyRequest().access(authorizationManager);
+                })
                 .exceptionHandling(ex ->{
                     ex.authenticationEntryPoint(customAuthenticationHandler);
                     ex.accessDeniedHandler(customerAccessDeniedHandler);
@@ -72,12 +79,12 @@ public class HttpSecurityConfig{
      */
 
         path.requestMatchers(HttpMethod.GET,"/products")
-                        .hasAnyRole(Rol.ADMINISTRATOR.name(),Rol.ASSISTANT_ADMINISTRATOR.name());
+                        .hasAnyRole(RolEnum.ADMINISTRATOR.name(), RolEnum.ASSISTANT_ADMINISTRATOR.name());
         path.requestMatchers(HttpMethod.GET,"/products")
-                .hasAnyRole(Rol.ADMINISTRATOR.name(),Rol.ASSISTANT_ADMINISTRATOR.name());
+                .hasAnyRole(RolEnum.ADMINISTRATOR.name(), RolEnum.ASSISTANT_ADMINISTRATOR.name());
 
         path.requestMatchers(HttpMethod.PUT,"/categories/{categoryId}/disabled")
-                .hasRole(Rol.ADMINISTRATOR.name());
+                .hasRole(RolEnum.ADMINISTRATOR.name());
 
     }
 
@@ -87,11 +94,11 @@ public class HttpSecurityConfig{
      */
 
         path.requestMatchers(HttpMethod.GET,"/products")
-                .hasAuthority(RolePermission.READ_ALL_PRODUCTS.name());
+                .hasAuthority(RolePermissionEnum.READ_ALL_PRODUCTS.name());
         path.requestMatchers(HttpMethod.GET,"/products/{id}")
-                .hasAuthority(RolePermission.READ_ONE_PRODUCT.name());
+                .hasAuthority(RolePermissionEnum.READ_ONE_PRODUCT.name());
         path.requestMatchers(HttpMethod.POST,"/products/{id}")
-                .hasAuthority(RolePermission.CREATE_PRODUCT.name());
+                .hasAuthority(RolePermissionEnum.CREATE_PRODUCT.name());
 
                          /*
                             Autorización endpoint de categorias

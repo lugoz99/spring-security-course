@@ -3,7 +3,7 @@ package com.base.spring_security.controller;
 
 import com.base.spring_security.dto.AuthenticationRequest;
 import com.base.spring_security.dto.AuthenticationResponse;
-import com.base.spring_security.persistence.entity.User;
+import com.base.spring_security.persistence.entity.security.User;
 import com.base.spring_security.service.auth.AuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

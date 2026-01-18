@@ -2,10 +2,13 @@ package com.base.spring_security.service.implementation;
 
 import com.base.spring_security.dto.SaveUser;
 import com.base.spring_security.exception.InvalidPasswordException;
-import com.base.spring_security.persistence.entity.User;
+import com.base.spring_security.exception.ObjectNotFoundException;
+import com.base.spring_security.persistence.entity.security.Role;
+import com.base.spring_security.persistence.entity.security.User;
 import com.base.spring_security.persistence.repository.UserRepository;
+import com.base.spring_security.service.RoleService;
 import com.base.spring_security.service.UserService;
-import com.base.spring_security.util.Rol;
+import com.base.spring_security.util.RolEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +26,9 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private RoleService roleService;
+
     @Override
     public User registerOneCustomer(SaveUser newUser) {
 
@@ -31,7 +37,9 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setUsername(newUser.userName());
         user.setName(newUser.userName());
-        user.setRole(Rol.ROLE_CUSTOMER);
+        Role defaultRole = roleService.findDefaultRol()
+                .orElseThrow(()->new ObjectNotFoundException("Rol not found!"));
+        user.setRole(defaultRole);
         user.setPassword(passwordEncoder.encode(newUser.password()));
         userRepository.save(user);
         return user;

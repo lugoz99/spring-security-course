@@ -1,6 +1,6 @@
 package com.base.spring_security.persistence.repository;
 
-import com.base.spring_security.persistence.entity.User;
+import com.base.spring_security.persistence.entity.security.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

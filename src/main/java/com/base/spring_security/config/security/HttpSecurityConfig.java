@@ -62,6 +62,7 @@ public class HttpSecurityConfig{
         path.requestMatchers(HttpMethod.POST,"/auth/validate-token").permitAll();
 
         //path.requestMatchers(HttpMethod.POST,"/auth/**").permitAll();
+        // denyAll para garantizar los endpoint no especificados
         path.anyRequest().authenticated();
 
     }
